@@ -30,6 +30,10 @@ class GridActivity : AppCompatActivity() {
         findViewById<Button>(R.id.gridSlideshow).setOnClickListener {
             startActivity(Intent(this, ViewerActivity::class.java).putExtra(ViewerActivity.EXTRA_SLIDESHOW, true))
         }
+        findViewById<Button>(R.id.gridAdd).setOnClickListener {
+            startActivity(Intent(this, PickActivity::class.java).putExtra(PickActivity.EXTRA_ADD, true))
+            finish()
+        }
         findViewById<Button>(R.id.gridPick).setOnClickListener {
             startActivity(Intent(this, PickActivity::class.java))
             finish()
@@ -49,6 +53,10 @@ class GridActivity : AppCompatActivity() {
                     App.instance.items.freshItems() to App.instance.auth.accessToken()
                 }
                 title.text = getString(R.string.status_items, list.size)
+                App.instance.items.droppedNotice.takeIf { it > 0 }?.let {
+                    App.instance.items.droppedNotice = 0
+                    android.widget.Toast.makeText(this@GridActivity, getString(R.string.dropped, it), android.widget.Toast.LENGTH_LONG).show()
+                }
                 val changed = list != items || tok != token
                 items = list
                 token = tok

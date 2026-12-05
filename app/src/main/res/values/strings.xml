@@ -9,7 +9,11 @@
     <string name="browse">Browse grid</string>
     <string name="slideshow">Slideshow</string>
     <string name="pick">Pick photos and videos</string>
-    <string name="pick_again">Pick again</string>
+    <string name="pick_new_set">Pick new set</string>
+    <string name="add_more">Add more</string>
+    <string name="added">Added %1$d</string>
+    <string name="added_with_dupes">Added %1$d (%2$d already in your set)</string>
+    <string name="dropped">%1$d items from an older pick expired and were removed</string>
     <string name="account">Sign in again / setup</string>
     <string name="sign_out">Sign out</string>
     <string name="back">Back</string>

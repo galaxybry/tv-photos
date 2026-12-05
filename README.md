@@ -99,7 +99,9 @@ You will do these steps in order:
 
 | Where | Remote button | Does |
 |---|---|---|
-| Home | Browse grid / Slideshow / Pick | Open the grid, start the slideshow, or pick a new set |
+| Home / grid | Add more | Pick more items and add them to the current set (duplicates are skipped) |
+| Home / grid | Pick new set | Pick items that replace the current set |
+| Home | Browse grid / Slideshow | Open the grid or start the slideshow |
 | Home | Slideshow photo time | Cycles 5 / 8 / 15 / 30 / 60 seconds per photo |
 | Viewer | ◀ ▶ | Previous / next |
 | Viewer | OK or Play/Pause | Pause / resume (slideshow and video) |
@@ -113,7 +115,7 @@ starts, when you skip, and while paused.
 **Showing an album:** Google's picker returns individual items, not albums. In the picker on your
 iPhone, search for the album's name, then select its photos and videos.
 
-Picking again replaces the current set.
+**Add more** adds a new pick to your set, for example one album at a time. **Pick new set** replaces it.
 
 ## Sharing with family
 
@@ -127,7 +129,9 @@ The client ID and secret are the same for everyone.
 ## Known limits
 
 - Google's media links last about 60 minutes. The app refreshes them automatically while the
-  pick session is still valid. When Google ends the session, the app asks you to pick again.
+  pick sessions are still valid. Each pick (including each "Add more") is its own Google session.
+  When Google ends a session, only that pick's items are removed and the TV says how many. When
+  all of them have ended, the app asks you to pick again.
   I could not find in Google's docs exactly how long a session lasts.
 - The setup page on the TV (`http://TV-IP:8765/`) is only open while the sign-in screen is
   showing, and it needs the 6-digit PIN shown on the TV. The QR code already includes the PIN.

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
@@ -18,6 +19,7 @@ class PickActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pick)
+        val addMore = intent.getBooleanExtra(EXTRA_ADD, false)
         val qr = findViewById<ImageView>(R.id.pickQr)
         val text = findViewById<TextView>(R.id.pickText)
         text.setText(R.string.loading)
@@ -41,7 +43,18 @@ class PickActivity : AppCompatActivity() {
                 qr.setImageDrawable(null)
                 text.setText(R.string.loading_items)
                 val items = withContext(Dispatchers.IO) { api.listMediaItems(session.id) }
-                App.instance.items.replace(session.id, items)
+                val store = App.instance.items
+                if (addMore) {
+                    val added = withContext(Dispatchers.IO) { store.append(session.id, items) }
+                    val skipped = items.size - added
+                    Toast.makeText(
+                        this@PickActivity,
+                        if (skipped > 0) getString(R.string.added_with_dupes, added, skipped) else getString(R.string.added, added),
+                        Toast.LENGTH_LONG,
+                    ).show()
+                } else {
+                    store.replace(session.id, items)
+                }
                 startActivity(Intent(this@PickActivity, GridActivity::class.java))
                 finish()
             } catch (e: Exception) {
@@ -49,5 +62,9 @@ class PickActivity : AppCompatActivity() {
                 handleError(e)
             }
         }
+    }
+
+    companion object {
+        const val EXTRA_ADD = "add_more"
     }
 }

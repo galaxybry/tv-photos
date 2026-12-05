@@ -29,6 +29,8 @@
                 android:layout_height="wrap_content" android:text="@string/browse" />
             <Button android:id="@+id/slideshowButton" style="@style/TvButton" android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:text="@string/slideshow" />
+            <Button android:id="@+id/addButton" style="@style/TvButton" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/add_more" />
             <Button android:id="@+id/pickButton" style="@style/TvButton" android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:text="@string/pick" />
         </LinearLayout>

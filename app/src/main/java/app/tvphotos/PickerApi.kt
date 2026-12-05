@@ -17,15 +17,17 @@ data class MediaItem(
     val baseUrl: String,
     val mimeType: String,
     val filename: String,
+    val sessionId: String = "",
 ) {
     fun toJson(): JSONObject = JSONObject()
         .put("id", id).put("isVideo", isVideo).put("baseUrl", baseUrl)
-        .put("mimeType", mimeType).put("filename", filename)
+        .put("mimeType", mimeType).put("filename", filename).put("sessionId", sessionId)
 
     companion object {
-        fun fromJson(o: JSONObject) = MediaItem(
+        fun fromJson(o: JSONObject, defaultSession: String = "") = MediaItem(
             o.getString("id"), o.getBoolean("isVideo"), o.getString("baseUrl"),
             o.optString("mimeType"), o.optString("filename"),
+            o.optString("sessionId").ifBlank { defaultSession },
         )
     }
 }
@@ -34,9 +36,9 @@ data class MediaItem(
 class SessionExpiredException(msg: String) : Exception(msg)
 
 /** Google Photos Picker API (photospicker.googleapis.com). All calls block: use a background thread. */
-class PickerApi(private val auth: AuthStore) {
+open class PickerApi(private val auth: AuthStore?) {
 
-    private fun headers() = mapOf("Authorization" to "Bearer ${auth.accessToken()}")
+    private fun headers() = mapOf("Authorization" to "Bearer ${auth!!.accessToken()}")
 
     private fun check(res: HttpResult, what: String): JSONObject {
         if (res.code == 401) {
@@ -55,11 +57,11 @@ class PickerApi(private val auth: AuthStore) {
     fun getSession(id: String): PickerSession =
         parseSession(check(Http.request("GET", "$BASE/sessions/${enc(id)}", headers()), "Check session"))
 
-    fun deleteSession(id: String) {
+    open fun deleteSession(id: String) {
         runCatching { Http.request("DELETE", "$BASE/sessions/${enc(id)}", headers()) }
     }
 
-    fun listMediaItems(sessionId: String): List<MediaItem> {
+    open fun listMediaItems(sessionId: String): List<MediaItem> {
         val out = ArrayList<MediaItem>()
         var pageToken: String? = null
         do {
@@ -79,6 +81,7 @@ class PickerApi(private val auth: AuthStore) {
                     baseUrl = base,
                     mimeType = mime,
                     filename = file.optString("filename"),
+                    sessionId = sessionId,
                 )
             }
             pageToken = json.optString("nextPageToken", "").ifBlank { null }

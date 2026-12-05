@@ -38,6 +38,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.pickButton).setOnClickListener {
             startActivity(Intent(this, PickActivity::class.java))
         }
+        findViewById<Button>(R.id.addButton).setOnClickListener {
+            startActivity(Intent(this, PickActivity::class.java).putExtra(PickActivity.EXTRA_ADD, true))
+        }
         speedButton.setOnClickListener {
             val options = intArrayOf(5, 8, 15, 30, 60)
             val next = options.firstOrNull { it > app.items.slideSeconds } ?: options[0]
@@ -73,6 +76,8 @@ class MainActivity : AppCompatActivity() {
         val has = app.items.hasItems
         findViewById<Button>(R.id.gridButton).isEnabled = has
         findViewById<Button>(R.id.slideshowButton).isEnabled = has
+        findViewById<Button>(R.id.addButton).visibility = if (has) View.VISIBLE else View.GONE
+        findViewById<Button>(R.id.pickButton).setText(if (has) R.string.pick_new_set else R.string.pick)
         status.text = if (has) getString(R.string.status_items, app.items.count) else getString(R.string.status_none)
         speedButton.text = getString(R.string.slideshow_speed, app.items.slideSeconds)
         (if (has) findViewById<Button>(R.id.gridButton) else findViewById<Button>(R.id.pickButton)).requestFocus()
