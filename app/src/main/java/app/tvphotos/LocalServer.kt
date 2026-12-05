@@ -144,9 +144,9 @@ class LocalServer(
             path == "/setup" && method == "POST" -> {
                 val id = form["client_id"].orEmpty().trim()
                 val secret = form["client_secret"].orEmpty().trim()
-                val redirect = form["redirect_uri"].orEmpty().trim()
+                val redirect = form["redirect_uri"].orEmpty().trim().ifEmpty { auth.defaultRedirectUri }
                 if (id.isEmpty() || redirect.isEmpty() || (secret.isEmpty() && auth.clientSecret.isEmpty())) {
-                    Triple(ok, emptyMap(), setupPage("Please fill in all three fields."))
+                    Triple(ok, emptyMap(), setupPage("Please fill in the client ID, client secret and redirect URI."))
                 } else if (!redirect.startsWith("https://")) {
                     Triple(ok, emptyMap(), setupPage("The redirect URI must start with https://"))
                 } else {
@@ -203,7 +203,8 @@ class LocalServer(
         "TV Photos setup",
         (error?.let { "<p class='err'>${esc(it)}</p>" } ?: "") +
             """
-            <p>Paste the values from your Google Cloud OAuth client (type: Web application).</p>
+            <p>Paste the client ID and client secret from your Google Cloud OAuth client (type: Web application).
+            The redirect URI is filled in already.</p>
             <form method='post' action='/setup'>
               <label>Client ID<input name='client_id' value='${esc(auth.clientId)}' autocapitalize='off' autocorrect='off'></label>
               <label>Client secret ${if (auth.clientSecret.isNotEmpty()) "<span class='small'>(saved; leave blank to keep)</span>" else ""}

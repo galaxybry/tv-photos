@@ -101,6 +101,18 @@ class LocalServerTest {
         assertTrue(signin.location!!.contains("code_challenge_method=S256"))
     }
 
+    @Test fun builtInRedirectUsedWhenFieldLeftBlank() {
+        auth.defaultRedirectUri = "https://owner.github.io/tv-photos/callback.html"
+        val cookie = get("/?pin=${server.pin}").cookie!!
+        assertTrue(get("/setup", cookie).body.contains("value='https://owner.github.io/tv-photos/callback.html'"))
+        get("/setup", cookie, "client_id=abc&client_secret=def&redirect_uri=")
+        assertEquals("https://owner.github.io/tv-photos/callback.html", auth.redirectUri)
+        assertTrue(auth.isConfigured)
+        // An entered value still wins.
+        get("/setup", cookie, "client_id=abc&client_secret=&redirect_uri=https%3A%2F%2Fother.example%2Fcb")
+        assertEquals("https://other.example/cb", auth.redirectUri)
+    }
+
     @Test fun typedPinFormWorks() {
         val r = get("/pin", post = "pin=${server.pin}&next=%2Fsetup")
         assertEquals(303, r.code)

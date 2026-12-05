@@ -17,9 +17,13 @@ class AuthStore(context: Context) {
     var clientSecret: String
         get() = prefs.getString("client_secret", "") ?: ""
         set(v) = prefs.edit().putString("client_secret", v.trim()).apply()
+    /** Saved value, or the address built into the app if none was entered. */
     var redirectUri: String
-        get() = prefs.getString("redirect_uri", "") ?: ""
+        get() = (prefs.getString("redirect_uri", "") ?: "").ifBlank { defaultRedirectUri }
         set(v) = prefs.edit().putString("redirect_uri", v.trim()).apply()
+
+    /** Set from the GitHub repository at build time; overridable for tests. */
+    var defaultRedirectUri: String = BuildConfig.DEFAULT_REDIRECT_URI
 
     private var refreshToken: String?
         get() = prefs.getString("refresh_token", null)

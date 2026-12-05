@@ -86,7 +86,7 @@ You will do these steps in order:
    and a 6-digit PIN.
 2. Scan it with your iPhone camera (the QR code includes the PIN; if you type the address instead,
    enter the PIN when asked). Your iPhone must be on the same Wi-Fi as the TV.
-3. Paste the **Client ID**, **Client secret** and **redirect URI**, then tap **Save**.
+3. Paste the **Client ID** and **Client secret** (the redirect URI is filled in already), then tap **Save**.
    (This is a one-time step. The values are stored only on the TV.)
 4. Tap **Sign in with Google**, choose your account and allow access. Your iPhone returns to a
    "You're signed in" page and the TV switches to its home screen.

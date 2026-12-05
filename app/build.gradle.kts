@@ -14,6 +14,15 @@ android {
         targetSdk = 34
         versionCode = (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1)
         versionName = "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+
+        // Default sign-in return page: the GitHub Pages site of the repository being built
+        // (e.g. owner/tv-photos -> https://owner.github.io/tv-photos/callback.html).
+        val repo = System.getenv("GITHUB_REPOSITORY")?.takeIf { it.contains('/') }
+        val defaultRedirect = repo?.let {
+            val (owner, name) = it.split('/', limit = 2)
+            "https://${owner.lowercase()}.github.io/$name/callback.html"
+        } ?: ""
+        buildConfigField("String", "DEFAULT_REDIRECT_URI", "\"$defaultRedirect\"")
     }
 
     signingConfigs {
@@ -31,6 +40,10 @@ android {
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("release")
         }
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     compileOptions {
