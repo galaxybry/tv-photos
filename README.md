@@ -103,10 +103,15 @@ You will do these steps in order:
 | Home | Slideshow photo time | Cycles 5 / 8 / 15 / 30 / 60 seconds per photo |
 | Viewer | ◀ ▶ | Previous / next |
 | Viewer | OK or Play/Pause | Pause / resume (slideshow and video) |
-| Viewer | ⏪ ⏩ | Skip a video back or forward 10 s |
+| Viewer | ⏪ ⏩ | Skip a video back or forward 10 s (shows the progress bar with elapsed and remaining time) |
 | Viewer | ▲ ▼ | Show position and file name |
 
 In the slideshow, each video plays to the end with sound, then the next item starts.
+A spinner shows while a photo or video is loading. The video progress bar appears when a video
+starts, when you skip, and while paused.
+
+**Showing an album:** Google's picker returns individual items, not albums. In the picker on your
+iPhone, search for the album's name, then select its photos and videos.
 
 Picking again replaces the current set.
 

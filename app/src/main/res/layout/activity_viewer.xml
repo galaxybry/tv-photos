@@ -5,7 +5,30 @@
         android:scaleType="fitCenter" android:contentDescription="@null" />
     <androidx.media3.ui.PlayerView android:id="@+id/viewerPlayer" android:layout_width="match_parent"
         android:layout_height="match_parent" android:visibility="gone" />
+
+    <!-- Loading spinner for photos and buffering videos. -->
+    <ProgressBar android:id="@+id/viewerLoading" style="?android:attr/progressBarStyleLarge"
+        android:layout_width="96dp" android:layout_height="96dp" android:layout_gravity="center"
+        android:indeterminateTint="#FFFFFFFF" android:visibility="gone" />
+
     <TextView android:id="@+id/viewerInfo" android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_gravity="bottom|start" android:layout_margin="32dp" android:background="#AA000000"
+        android:layout_gravity="top|start" android:layout_margin="32dp" android:background="#AA000000"
         android:padding="12dp" android:textColor="#FFFFFFFF" android:textSize="20sp" android:visibility="gone" />
+
+    <!-- Video progress: elapsed, bar (with buffered part), remaining. -->
+    <LinearLayout android:id="@+id/videoBar" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom" android:background="#CC000000" android:gravity="center_vertical"
+        android:orientation="horizontal" android:paddingStart="48dp" android:paddingEnd="48dp"
+        android:paddingTop="20dp" android:paddingBottom="28dp" android:visibility="gone">
+        <TextView android:id="@+id/videoState" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp" android:textColor="#FFFFFFFF" android:textSize="24sp" />
+        <TextView android:id="@+id/videoElapsed" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:minWidth="90dp" android:textColor="#FFFFFFFF" android:textSize="22sp" />
+        <ProgressBar android:id="@+id/videoProgress" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="0dp" android:layout_height="12dp" android:layout_weight="1"
+            android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:max="1000"
+            android:progressDrawable="@drawable/video_progress" />
+        <TextView android:id="@+id/videoRemaining" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:minWidth="90dp" android:gravity="end" android:textColor="#FFFFFFFF" android:textSize="22sp" />
+    </LinearLayout>
 </FrameLayout>

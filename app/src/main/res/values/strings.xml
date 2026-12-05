@@ -19,5 +19,6 @@
     <string name="pick_timeout">The picking time ran out. Press Back and try again.</string>
     <string name="paused">Paused</string>
     <string name="playing">Playing</string>
+    <string name="photo_error">Photo could not load</string>
     <string name="video_error">Video could not play (%1$s)</string>
 </resources>
