@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:padding="48dp">
+
+    <LinearLayout android:id="@+id/signInPanel" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:orientation="horizontal"
+        android:gravity="center_vertical" android:visibility="gone">
+        <ImageView android:id="@+id/signInQr" android:layout_width="360dp" android:layout_height="360dp"
+            android:contentDescription="@null" />
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingStart="48dp">
+            <TextView android:id="@+id/signInText" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textColor="@color/text" android:textSize="24sp" />
+            <Button android:id="@+id/backHomeButton" style="@style/TvButton" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/back" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/homePanel" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:orientation="vertical" android:gravity="center"
+        android:visibility="gone">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/app_name" android:textColor="@color/text" android:textSize="44sp"
+            android:textStyle="bold" />
+        <TextView android:id="@+id/status" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp" android:textColor="@color/muted" android:textSize="22sp" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Button android:id="@+id/gridButton" style="@style/TvButton" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/browse" />
+            <Button android:id="@+id/slideshowButton" style="@style/TvButton" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/slideshow" />
+            <Button android:id="@+id/pickButton" style="@style/TvButton" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/pick" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Button android:id="@+id/speedButton" style="@style/TvButton" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+            <Button android:id="@+id/accountButton" style="@style/TvButton" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/account" />
+            <Button android:id="@+id/signOutButton" style="@style/TvButton" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/sign_out" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

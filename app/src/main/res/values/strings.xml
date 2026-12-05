@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">TV Photos</string>
+    <string name="setup_instructions">First-time setup\n\nScan this code with your iPhone camera (same Wi-Fi as this TV), or open:\n%1$s\nPIN: %2$s\n\nThen paste your Google Cloud client ID, client secret and redirect URI.</string>
+    <string name="sign_in_instructions">Sign in to Google Photos\n\nScan this code with your iPhone camera (same Wi-Fi as this TV), or open:\n%1$s\nPIN: %2$s\n\nThen tap \"Sign in with Google\".</string>
+    <string name="no_network">This TV is not connected to a local network. Connect to Wi-Fi and reopen the app.</string>
+    <string name="status_items">%1$d photos and videos picked</string>
+    <string name="status_none">Nothing picked yet. Choose \"Pick photos and videos\" to start.</string>
+    <string name="slideshow_speed">Slideshow photo time: %1$d s</string>
+    <string name="browse">Browse grid</string>
+    <string name="slideshow">Slideshow</string>
+    <string name="pick">Pick photos and videos</string>
+    <string name="pick_again">Pick again</string>
+    <string name="account">Sign in again / setup</string>
+    <string name="sign_out">Sign out</string>
+    <string name="back">Back</string>
+    <string name="loading">Loading…</string>
+    <string name="loading_items">Loading your selection…</string>
+    <string name="pick_instructions">Scan with your iPhone to open Google Photos and choose photos and videos.\nTap \"Done\" when finished. This screen will update by itself.\n\n%1$s</string>
+    <string name="pick_timeout">The picking time ran out. Press Back and try again.</string>
+    <string name="paused">Paused</string>
+    <string name="playing">Playing</string>
+    <string name="video_error">Video could not play (%1$s)</string>
+</resources>

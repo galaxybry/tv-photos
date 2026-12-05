@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#FF000000">
+    <ImageView android:id="@+id/viewerImage" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="fitCenter" android:contentDescription="@null" />
+    <androidx.media3.ui.PlayerView android:id="@+id/viewerPlayer" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:visibility="gone" />
+    <TextView android:id="@+id/viewerInfo" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start" android:layout_margin="32dp" android:background="#AA000000"
+        android:padding="12dp" android:textColor="#FFFFFFFF" android:textSize="20sp" android:visibility="gone" />
+</FrameLayout>
