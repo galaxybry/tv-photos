@@ -16,6 +16,9 @@ import kotlinx.coroutines.withContext
 class PickActivity : AppCompatActivity() {
     private val api get() = App.instance.items.api
 
+    /** The session shown on screen until its items are saved; closed with Google if the user leaves. */
+    @Volatile private var openSession: String? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pick)
@@ -27,13 +30,14 @@ class PickActivity : AppCompatActivity() {
         lifecycleScope.launch {
             try {
                 var session = withContext(Dispatchers.IO) { api.createSession() }
+                openSession = session.id
                 qr.setImageBitmap(Qr.bitmap(session.pickerUri))
                 text.text = getString(R.string.pick_instructions, session.pickerUri)
                 val deadline = System.currentTimeMillis() + session.timeoutMs
                 while (!session.mediaItemsSet) {
                     if (System.currentTimeMillis() > deadline) {
                         text.setText(R.string.pick_timeout)
-                        withContext(Dispatchers.IO) { api.deleteSession(session.id) }
+                        closeOpenSession()
                         return@launch
                     }
                     delay(session.pollIntervalMs.coerceIn(1_000, 30_000))
@@ -55,13 +59,28 @@ class PickActivity : AppCompatActivity() {
                 } else {
                     store.replace(session.id, items)
                 }
+                openSession = null  // now owned by the saved set
                 startActivity(Intent(this@PickActivity, GridActivity::class.java))
                 finish()
             } catch (e: Exception) {
-                text.text = e.message
+                qr.setImageDrawable(null)
+                text.text = getString(R.string.pick_failed, e.message ?: e.toString())
+                closeOpenSession()
                 handleError(e)
             }
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        closeOpenSession()
+    }
+
+    private fun closeOpenSession() {
+        val id = openSession ?: return
+        openSession = null
+        val a = api
+        Thread { a.deleteSession(id) }.start()
     }
 
     companion object {

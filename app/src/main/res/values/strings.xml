@@ -20,6 +20,7 @@
     <string name="loading">Loading…</string>
     <string name="loading_items">Loading your selection…</string>
     <string name="pick_instructions">Scan with your iPhone to open Google Photos and choose photos and videos.\nTap \"Done\" when finished. This screen will update by itself.\n\n%1$s</string>
+    <string name="pick_failed">Something went wrong. Press Back and try again.\n\nDetails from Google:\n%1$s</string>
     <string name="pick_timeout">The picking time ran out. Press Back and try again.</string>
     <string name="paused">Paused</string>
     <string name="playing">Playing</string>

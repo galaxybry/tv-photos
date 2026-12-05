@@ -47,7 +47,11 @@ open class PickerApi(private val auth: AuthStore?) {
         if (res.code == 404 || (res.code == 400 && res.body.contains("FAILED_PRECONDITION"))) {
             throw SessionExpiredException("The picked photos have expired. Please pick again.")
         }
-        if (!res.ok) throw Exception("$what failed (${res.code}): ${res.body.take(300)}")
+        if (!res.ok) {
+            val err = runCatching { JSONObject(res.body).getJSONObject("error") }.getOrNull()
+            val detail = err?.let { listOf(it.optString("status"), it.optString("message")).filter(String::isNotBlank).joinToString(": ") }
+            throw Exception("$what failed (${res.code}) ${detail?.ifBlank { null } ?: res.body.take(300)}")
+        }
         return if (res.body.isBlank()) JSONObject() else JSONObject(res.body)
     }
 
